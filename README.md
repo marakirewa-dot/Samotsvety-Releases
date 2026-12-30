@@ -4,15 +4,16 @@
 
 <p align="center">
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk"><img src="media/android.svg" width="320" alt="Скачать Самоцветы для Android, APK"></a>
+  <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/"><img src="media/ios.svg" width="320" alt="Играть на iPhone и iPad в Safari"></a>
 </p>
 
 <p align="center">
   <b>Самоцветы 0.10.0</b> · 108 уровней · 11 локаций · Русский и английский<br>
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk">Скачать APK напрямую</a> · <a href="README.en.md">English</a> · <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases">Все выпуски</a><br>
-  <b>iPhone и iPad</b> · Версия для iOS ещё не вышла.
+  <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/">Играть в браузере на телефоне или компьютере</a>
 </p>
 
-Коснись двух соседних самоцветов одного цвета. Можешь забрать их сразу или поменять соседей местами, чтобы собрать группу побольше. В «Каскаде» четыре камня дают молнию, шесть — призму. Задень одну другой и взорви полполя за ход!
+Нажми на группу из двух или больше соседних камней одного цвета. Можно и поменять соседей местами, чтобы собрать группу побольше. В «Каскаде» четыре камня дают молнию, шесть — призму. Задень одну другой и взорви полполя за ход!
 
 <p align="center">
   <img width="29%" src="media/home.png" alt="Главное меню">
@@ -33,6 +34,19 @@
 <p align="center">
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk"><img src="media/android-qr.png" width="190" alt="QR-код последней версии для Android"></a><br>
   Открыл страницу на компьютере? Наведи камеру Android на QR-код.
+</p>
+
+### iPhone и iPad · как добавить значок
+
+1. [Открой «Самоцветы» в Safari](https://marakirewa-dot.github.io/Samotsvety-Releases/). Играть можно сразу. В App Store игра пока не выходила.
+2. Нажми **«Поделиться» → «На экран Домой»**. Если есть переключатель «Открывать как веб-приложение», включи его. Нажми **«Добавить»**.
+3. Открой игру со значка с включённым интернетом. Нажми шестерёнку и разверни «Установка и игра без сети». Дождись отметки **«Готово для игры без сети»**.
+
+Значок и вкладка браузера могут хранить разные партии. Продолжай играть там, где начал. Перед очисткой данных сайта сохрани код достижений в настройках. Он переносит звёзды и реликвии.
+
+<p align="center">
+  <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/"><img src="media/web-qr.png" width="190" alt="QR-код веб-версии Самоцветов"></a><br>
+  Наведи камеру iPhone или iPad, чтобы открыть игру.
 </p>
 
 ### Что нового в 0.10.0

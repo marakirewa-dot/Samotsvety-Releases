@@ -4,15 +4,16 @@
 
 <p align="center">
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk"><img src="media/android-en.svg" width="320" alt="Download the Android APK"></a>
+  <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/"><img src="media/ios-en.svg" width="320" alt="Play on iPhone or iPad in Safari"></a>
 </p>
 
 <p align="center">
   <b>Samotsvety 0.10.0</b> · 108 levels · 11 regions · English and Russian<br>
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk">Direct APK download</a> · <a href="README.md">Русский</a> · <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases">All releases</a><br>
-  <b>iPhone &amp; iPad</b> · The iOS app has not been released yet.
+  <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/">Play in your browser on mobile or desktop</a>
 </p>
 
-Tap two or more matching gems that touch along an edge. Swap neighbors to build a bigger group. In Cascade, four gems make a bolt and six make a prism. Slide one charge onto another to set them both off.
+Tap a group of two or more matching gems that touch along an edge. Swap neighbors to build a bigger group. In Cascade, four gems make a bolt and six make a prism. Slide one charge onto another to set them both off.
 
 <p align="center">
   <img width="29%" src="media/home-en.png" alt="Home screen">
@@ -31,6 +32,19 @@ For in-game updates, start a game online and check the pause menu. Starting with
 <p align="center">
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk"><img src="media/android-qr.png" width="190" alt="Scan with an Android phone to download the latest APK"></a><br>
   Scan to download the latest Android version.
+</p>
+
+### iPhone and iPad installation
+
+1. [Open the game in Safari](https://marakirewa-dot.github.io/Samotsvety-Releases/). You can play immediately. There is no App Store release yet.
+2. Tap **Share → Add to Home Screen**. Turn on Open as Web App if available, then tap **Add**.
+3. Open the new icon while online. Tap the gear and expand “Installation and offline play”. Wait for **Ready for offline play**.
+
+The icon and the browser tab may keep separate saves. Keep playing from the same place. Before clearing website data, save your achievement code in Settings. It carries over level stars and relics.
+
+<p align="center">
+  <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/"><img src="media/web-qr.png" width="190" alt="QR code for the web version"></a><br>
+  Scan with an iPhone or iPad to open the game.
 </p>
 
 ### What's new
