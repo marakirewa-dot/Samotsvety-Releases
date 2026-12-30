@@ -27,7 +27,9 @@ Tap **Play**, then tap the bolt in the middle. Watch it hit the prism and set of
 2. If Android requests permission, allow installation from the app opening this file. You can switch the permission off after installation.
 3. Already have 0.8.0, 0.9.0, 0.10.0 or 0.11.0 from this page? Tap **Update**. Keep your current installation and data. If the signatures differ, stop and check the source of the APK.
 
-For in-game updates, start a game online and check the pause menu. Starting with 0.10.0 you can also check manually in Settings. Android asks for confirmation before installation.
+**Upgrading from 0.8.0** works in one step. Open the game online. Look for the install link below the start button once the download finishes. Already playing? Wait for a dot on the pause button and open the pause menu. Confirm the update in Android. From 0.10.0 onward, you can also check for updates in Settings.
+
+To resume an older run, tap the gear → **Earlier saves** and pick your score. The main Play button opens Cascade.
 
 <p align="center">
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk"><img src="media/android-qr.png" width="190" alt="Scan with an Android phone to download the latest APK"></a><br>
