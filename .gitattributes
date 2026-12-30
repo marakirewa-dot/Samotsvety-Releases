@@ -1,0 +1,6 @@
+# Keep the deployed web package byte-identical to the tested files.
+docs/** -text whitespace=cr-at-eol
+*.webp binary
+*.mp3 binary
+*.woff2 binary
+*.png binary

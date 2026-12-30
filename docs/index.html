@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru">
+  <head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#081d2a" />
+    <link rel="manifest" href="./game.webmanifest" />
+    <link rel="icon" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Самоцветы</title>
+    <script type="module" crossorigin src="./assets/index-BBrwD8kv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bvgga77s.css">
+  <link rel="stylesheet" href="./assets/install.css"><script type="module" src="./assets/install.js"></script></head>
+  <body class="launch">
+    <div id="backdrop" aria-hidden="true"></div>
+    <canvas id="weather" hidden aria-hidden="true"></canvas>
+    <main>
+      <header>
+        <h1 data-en="Samotsvety">Самоцветы</h1>
+        <div class="stats">
+          <div><small data-en="Score">Очки</small><b id="score">0</b></div>
+          <div><small data-en="Best">Рекорд</small><b id="best">0</b></div>
+        </div>
+        <div class="tools">
+          <button id="hint" title="Подсветить большую группу" aria-label="Подсказка" data-label="Hint">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4M12 17v-6m-2-2 2 2 2-2" />
+            </svg>
+          </button>
+          <button
+            id="combo"
+            hidden
+            aria-label="Кирка и динамит"
+            data-label="Pick and dynamite"
+            title="Кирка + динамит"
+            aria-pressed="false"
+          >
+            <img src="./bomb.svg" alt="" /><img src="./pick.png" alt="" />
+          </button>
+          <button
+            id="pick"
+            aria-label="Кирка"
+            data-label="Pick"
+            title="Убрать камень и соседей"
+            aria-pressed="false"
+          >
+            <img src="./pick.png" alt="" /><span id="count"></span>
+          </button>
+          <button
+            id="bomb"
+            hidden
+            aria-label="Динамит"
+            data-label="Dynamite"
+            title="Взорвать область 3 на 3"
+            aria-pressed="false"
+          >
+            <img src="./bomb.svg" alt="" /><span id="charges"></span>
+          </button>
+          <button
+            id="pause"
+            aria-label="Пауза"
+            data-label="Pause and settings"
+            title="Пауза и настройки"
+          >
+            <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5" /></svg>
+          </button>
+        </div>
+        <div class="progress">
+          <strong id="level"></strong>
+          <div class="bar"><i></i></div>
+          <div id="goal"></div>
+          <span id="progress"></span>
+        </div>
+        <div id="regionTip" hidden></div>
+        <div id="coach" hidden role="status"></div>
+        <div id="clue" hidden>
+          <span role="status"></span><button id="useClue" data-en="Make move">Сделать ход</button>
+        </div>
+      </header>
+      <section
+        id="board"
+        role="group"
+        aria-label="Самоцветы. Стрелки для перемещения, Shift и стрелка для обмена, пробел для сбора"
+        data-label="Gems. Move with arrows, swap with Shift + arrow, collect with space"
+      ></section>
+      <div id="message" role="status"></div>
+    </main>
+    <dialog aria-labelledby="title">
+      <section id="home" hidden>
+        <div id="topline">
+          <button id="homeStars" aria-label="Коллекция медалей" data-label="Medal collection">
+            <span aria-hidden="true">★</span><b id="starsTotal">0</b>
+          </button>
+          <button id="wallet">
+            <img src="./coin.svg" alt="" /><b id="walletCount">0</b><i aria-hidden="true">+</i>
+          </button>
+          <button id="chooseHero" data-label="Choose a hero" aria-label="Выбор героя">
+            <b id="heroRank">1</b><span data-en="Heroes">Герои</span>
+          </button>
+          <button id="preferences" aria-label="Настройки" data-label="Settings">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <path
+                d="m10 2-1 3-2 1-3-.4-2 4 2.5 2v2l-2 2.2L5 19l3-1 2 1 1 3h3l1-3 2-1 3 .5 2-3.5-2.5-2v-2L22 9l-2-4-3 .7-2-1L14 2z"
+              />
+              <circle cx="12" cy="12" r="3.7" />
+            </svg>
+          </button>
+        </div>
+        <div class="hero">
+          <div class="mascot">
+            <img id="mascotArt" src="./miner.webp" alt="" draggable="false" fetchpriority="high" />
+            <i></i><i></i><i></i>
+          </div>
+          <h2 id="gameName" data-en="Samotsvety" tabindex="-1">Самоцветы</h2>
+        </div>
+        <div class="homeActions">
+          <button id="quick"><span></span><small></small></button>
+          <div class="homeShortcuts">
+            <button id="cascade">
+              <img src="./pulse.svg" alt="" /><span data-en="Cascade">Каскад</span>
+            </button>
+            <button id="browse">
+              <img src="./modes.svg" alt="" /><span data-en="Modes">Режимы</span>
+            </button>
+          </div>
+          <div class="dock">
+            <button id="atlas"><img src="./map.svg" alt="" /><span data-en="Map">Карта</span></button>
+            <button id="trailButton">
+              <img src="./compass.svg" alt="" /><span data-en="Trail">Маршрут</span>
+            </button>
+            <button id="quests">
+              <img src="./tasks.svg" alt="" /><span data-en="Quests">Задания</span><i></i>
+            </button>
+            <button id="shop"><img src="./chest.svg" alt="" /><span data-en="Shop">Лавка</span></button>
+          </div>
+          <a id="homeUpdate" href="samotsvety://update" hidden></a>
+        </div>
+      </section>
+      <section id="trailMap" hidden>
+        <div class="trailTitle">
+          <button class="homeBack" aria-label="На главную" data-label="Home">‹</button>
+          <h2 id="trailName" tabindex="-1" data-en="Golden trail">Золотой маршрут</h2>
+          <strong id="trailCount"></strong>
+        </div>
+        <div id="trailDates"></div>
+        <div id="trailScene">
+          <svg viewBox="0 0 330 216" aria-hidden="true">
+            <defs>
+              <path
+                id="rail"
+                d="M43 151C65 122 90 182 119 168S162 127 192 137 250 187 277 161 324 93 285 63 216 76 176 49 93 19 57 60"
+              />
+            </defs>
+            <use href="#rail" stroke="#2b121c" stroke-width="16" />
+            <use href="#rail" stroke="#a6652c" stroke-width="11" />
+            <use href="#rail" stroke="#422637" stroke-width="5" />
+            <use href="#rail" stroke="#ffd16b" stroke-width="3.5" stroke-dasharray="3 9" />
+          </svg>
+          <div id="trailNodes" role="group" aria-label="Шахты" data-label="Mines"></div>
+        </div>
+        <div id="trailPanel">
+          <div class="trailHeading">
+            <h3 id="trailStation" aria-live="polite"></h3>
+            <b id="trailPrize"></b>
+          </div>
+          <div id="trailTarget"></div>
+          <p id="trailDesc"></p>
+          <button class="primary" id="trailPlay"></button>
+          <button id="trailGold" aria-pressed="false" hidden></button>
+          <small id="trailReward"></small>
+        </div>
+      </section>
+      <section id="album" hidden>
+        <div class="albumHead">
+          <button class="homeBack" aria-label="Назад" data-label="Back">‹</button>
+          <h2 id="albumTitle" tabindex="-1" data-en="Collection">Коллекция</h2>
+          <strong id="albumTotal"></strong>
+        </div>
+        <p
+          data-en="Complete a region on one board size and difficulty to unlock its background. Tap a picture to set it as your home screen."
+        >
+          Пройди локацию на одной сетке и сложности, чтобы открыть фон. Нажми на картину для смены
+          главного экрана.
+        </p>
+        <div id="landscapes"></div>
+      </section>
+      <section id="options" hidden>
+        <h2 id="optionsTitle" data-en="Settings">Настройки</h2>
+        <div id="settingsUpdates" hidden>
+          <a href="samotsvety://update" id="settingsUpdateAction"></a>
+          <small id="settingsUpdateStatus" role="status"></small>
+        </div>
+        <label
+          ><span data-en="Language">Язык</span>
+          <select id="language">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select></label
+        >
+        <label class="cutChoice"
+          ><span data-en="Gems">Камни</span>
+          <select id="cut">
+            <option value="brilliant" data-en="Faceted">Огранка</option>
+            <option value="classic" data-en="Pixels">Пиксели</option>
+          </select>
+        </label>
+        <div id="stonePreview" aria-hidden="true">
+          <img src="./cut/gem-0.webp" alt="" /><img src="./cut/gem-1.webp" alt="" />
+          <img src="./cut/gem-2.webp" alt="" /><img src="./cut/gem-3.webp" alt="" />
+          <img src="./cut/gem-4.webp" alt="" />
+        </div>
+        <label><span data-en="Music">Музыка</span><input type="checkbox" id="musicHome" /></label>
+        <label><span data-en="Sound effects">Звуки</span><input type="checkbox" id="soundHome" /></label>
+        <label><span data-en="Vibration">Вибрация</span><input type="checkbox" id="vibrate" /></label>
+        <label
+          ><span data-en="Show first moves">Показывать первые ходы</span
+          ><input type="checkbox" id="teach"
+        /></label>
+        <details id="transfer">
+          <summary data-en="Transfer achievements">Перенос достижений</summary>
+          <p
+            data-en="Save this code and enter it on another device. The best stars per level and all relics are kept. Coins, purchases and current runs stay on this device."
+          >
+            Сохрани код и введи его на другом устройстве. Объединятся лучшие оценки за уровни и найденные
+            реликвии. Монеты, покупки и текущие партии останутся на этом устройстве.
+          </p>
+          <div class="transferActions">
+            <button id="copyCode" data-en="Copy mine">Скопировать</button>
+            <button id="enterCode" data-en="Enter code">Ввести код</button>
+          </div>
+          <textarea
+            id="passcode"
+            rows="2"
+            spellcheck="false"
+            autocorrect="off"
+            autocapitalize="off"
+            autocomplete="off"
+            maxlength="520"
+            readonly
+            aria-label="Код достижений"
+            data-label="Achievement code"
+          ></textarea>
+          <p role="status" id="transferStatus"></p>
+          <button id="inspectCode" class="primary" hidden></button>
+        </details>
+        <details>
+          <summary data-en="Privacy">Конфиденциальность</summary>
+          <p
+            data-en="Your progress and earned coins stay on this device. Deleting app data removes them."
+          >
+            Прогресс и заработанные монеты хранятся на этом устройстве. При удалении данных игры они
+            пропадут.
+          </p>
+          <p id="privacyDetails"></p>
+          <p
+            id="updatesPrivacy"
+            hidden
+            data-en="This edition contacts GitHub for updates. Like other internet services, GitHub can see your network address."
+          >
+            Эта версия обращается к GitHub за обновлениями. При подключении GitHub видит сетевой адрес
+            устройства.
+          </p>
+          <p
+            data-en="For questions about data or purchases, use the developer contact on the game's store page. Never send anyone your recovery code."
+          >
+            По вопросам данных и покупок используй контакт разработчика в карточке игры. Никому не
+            сообщай код восстановления.
+          </p>
+        </details>
+        <details id="licenses">
+          <summary data-en="About and licenses">Об игре и лицензии</summary>
+          <p id="gameVersion"></p>
+          <p
+            data-en="Game art by ImageGen, original music by Sound. The Onest and Vollkorn fonts use the SIL Open Font License."
+          >
+            Иллюстрации созданы в ImageGen, музыка в Sound. Шрифты Onest и Vollkorn распространяются по
+            SIL Open Font License.
+          </p>
+          <pre id="gameLicense"></pre>
+          <details>
+            <summary>Onest</summary>
+            <pre id="onestLicense"></pre>
+          </details>
+          <details>
+            <summary>Vollkorn</summary>
+            <pre id="vollkornLicense"></pre>
+          </details>
+        </details>
+        <button class="homeBack primary" data-en="Back">Назад</button>
+      </section>
+      <section id="jobs" hidden>
+        <h2 id="jobTitle" data-en="Daily quests">Задания дня</h2>
+        <div class="accountBar"></div>
+        <p data-en="New quests at midnight. Level progress counts when you win.">
+          Новые задания в полночь. На уровнях добыча идёт в зачёт после победы.
+        </p>
+        <div id="jobList"></div>
+        <button class="homeBack" data-en="Back">Назад</button>
+      </section>
+      <section id="store" hidden>
+        <h2 id="storeTitle" data-en="Miner’s shop">Лавка рудокопа</h2>
+        <div class="accountBar"></div>
+        <div id="storeTabs">
+          <button id="equipment" data-en="Gear">Бонусы</button
+          ><button id="heroes" data-en="Heroes">Герои</button
+          ><button id="styles" data-en="Boards">Стиль</button
+          ><button id="funds" hidden data-en="Opals">Опалы</button>
+        </div>
+        <p id="storeHelp"></p>
+        <div id="storeItems">
+          <div id="goods"></div>
+          <button id="ad" hidden></button>
+          <div id="shopStatus" role="status"></div>
+        </div>
+        <button class="homeBack" data-en="Back">Назад</button>
+      </section>
+      <section id="deal" hidden>
+        <h2 id="dealTitle"></h2>
+        <div class="accountBar"></div>
+        <img id="dealIcon" src="./coin.svg" alt="" />
+        <p id="dealTerms"></p>
+        <div id="dealActions"></div>
+        <button id="dealCancel" data-en="Cancel">Отмена</button>
+      </section>
+      <section id="menu">
+        <h2 id="title" data-en="Samotsvety">Самоцветы</h2>
+        <button id="setup"><span data-en="Game modes">Режим и поле</span><b id="current"></b></button>
+        <p id="rules"></p>
+        <div id="collection"></div>
+        <button id="undo" hidden data-en="↶ Undo move">↶ Отменить ход</button>
+        <details id="badges" hidden>
+          <summary data-en="Medals ">Награды <span></span></summary>
+          <p
+            data-en="Complete a region to earn a medal. Earn at least two stars on every level for silver or three for gold. Medals are separate for each board and difficulty."
+          >
+            За все уровни локации получишь медаль. Собери по две звезды в каждом задании для серебра, по
+            три для золота. Награды у каждой сетки и сложности свои.
+          </p>
+          <div id="medals"></div>
+        </details>
+        <details id="forge">
+          <summary data-en="Workshop ">Мастерская <span id="forgeCount"></span></summary>
+          <p
+            data-en="Stars upgrade your pick for future games. Everyone has the same tools in the daily run."
+          >
+            Звёзды уровней улучшают кирку для новых партий. В «Смене дня» у всех одинаковые инструменты.
+          </p>
+          <div id="forgeRows"></div>
+        </details>
+        <details>
+          <summary data-en="How to play">Как играть</summary>
+          <p
+            data-en="Tap a group of at least two matching gems joined by their sides. Larger groups score more."
+          >
+            Нажми на два или больше одинаковых камней, соединённых сторонами. Чем крупнее группа, тем
+            больше очков.
+          </p>
+          <p
+            data-en="Drag a gem onto a neighbor, or hold it for half a second, release and tap the neighbor. Each swap costs one move in levels, the Golden trail, Cascade and daily runs. On a keyboard use Shift and an arrow."
+          >
+            Перетащи камень на соседа по прямой или подержи полсекунды, отпусти и коснись соседа. В
+            уровнях, «Золотом маршруте», «Каскаде» и «Смене дня» обмен стоит один ход. На клавиатуре
+            используй Shift и стрелку.
+          </p>
+          <p
+            data-en="Tap the bulb for a hint. Play the move yourself or select Make move. For group goals, tap a connected group of one color without tools."
+          >
+            На уровнях нажми лампочку, чтобы увидеть следующий ход. Попробуй сам или нажми «Сделать ход».
+            В заданиях «За раз» соедини камни одного цвета сторонами и коснись группы без инструмента.
+          </p>
+          <p data-en="Outside levels, the bulb highlights a large group or a chain in Cascade.">
+            В других режимах лампочка покажет крупную группу или цепочку зарядов в «Каскаде».
+          </p>
+          <p
+            data-en="A new group of five or more glows gold. Tap it on your next move for double points."
+          >
+            Новая группа от 5 камней после обвала светится золотом. Собери её следующим ходом за двойные
+            очки.
+          </p>
+          <p
+            data-en="Pop eight gems to earn a 3×3 dynamite charge. The pick clears a cross and recharges every 50 gems. Store up to three of each."
+          >
+            Собери 8 камней за раз, чтобы получить динамит на область 3×3. Кирка разбивает крест из
+            камней и заряжается каждые 50 камней. В запасе до трёх зарядов каждого инструмента.
+          </p>
+          <p
+            data-en="Clear groups next to ice or rock. Ice breaks in one hit. Rocks need two or three. The number shows hits left."
+          >
+            Собирай группы вплотную ко льду и породе. Лёд сходит за один сбор, камень выдерживает два или
+            три. Число на камне показывает оставшуюся прочность.
+          </p>
+          <p
+            data-en="Tap a tool again to deselect it. If both tools have charges, select one to replace the bulb with a combined blast covering a 3×3 square, a row and a column."
+          >
+            Инструмент остаётся выбранным. Нажми его снова для отмены. Если есть оба заряда, после выбора
+            инструмента вместо лампочки можно включить совместный удар по квадрату 3×3, ряду и столбцу.
+          </p>
+        </details>
+        <label data-en="Music ">Музыка <input type="checkbox" id="music" /></label>
+        <label data-en="Sounds ">Звуки <input type="checkbox" id="effects" /></label>
+        <button id="resume" class="primary" data-en="Continue">Продолжить</button>
+        <button id="toHome" data-en="Home">На главную</button>
+        <button id="reset" data-en="New game">Новая игра</button>
+        <div id="updates" hidden>
+          <a href="samotsvety://update" id="updateAction" data-en="Check for updates"
+            >Проверить обновления</a
+          >
+          <small id="updateStatus" role="status"></small>
+        </div>
+      </section>
+      <section id="chooser" hidden>
+        <h2 id="setupTitle" tabindex="-1">
+          <img src="./gem-2.svg" alt="" /><span data-en="Samotsvety">Самоцветы</span
+          ><img src="./gem-2.svg" alt="" />
+        </h2>
+        <div id="modes" class="choices" role="group" aria-label="Режим" data-label="Mode"></div>
+        <div id="intro">
+          <div id="sprints" hidden>
+            <button id="sprint" data-en="Sprint">Спринт</button
+            ><button id="bonusTime" data-en="Bonus +2s">Бонус +2 с</button>
+          </div>
+          <p id="description"></p>
+          <button id="stageChoice" hidden></button>
+        </div>
+        <div id="difficulty" role="group" aria-label="Сложность" data-label="Difficulty"></div>
+        <div
+          id="grids"
+          class="choices"
+          role="group"
+          aria-label="Размер поля"
+          data-label="Board size"
+        ></div>
+        <p id="slotInfo"></p>
+        <button class="primary" id="apply" data-en="Play">Играть</button>
+        <button class="back" id="back" data-en="Back">Назад</button>
+        <a id="launchUpdate" href="samotsvety://update" hidden></a>
+      </section>
+      <section id="map" hidden>
+        <div id="regionNav">
+          <button id="previousArea" aria-label="Предыдущая область" data-label="Previous region">
+            ‹
+          </button>
+          <div>
+            <h2 id="mapTitle" data-en="Levels">Уровни</h2>
+            <div id="chapter"></div>
+          </div>
+          <button id="nextArea" aria-label="Следующая область" data-label="Next region">›</button>
+        </div>
+        <p id="chapterTip"></p>
+        <p id="mapInfo"></p>
+        <div id="stages"></div>
+        <button id="mapBack" data-en="Back">Назад</button>
+      </section>
+      <section id="result" hidden>
+        <h2 id="outcome"></h2>
+        <div id="prize"></div>
+        <div id="earned"></div>
+        <p id="summary"></p>
+        <button id="extend" hidden data-en="5 more moves">Ещё 5 ходов</button>
+        <button id="retryMove" hidden data-en="↶ Undo move">↶ Отменить ход</button>
+        <button class="primary" id="again"></button>
+        <button id="resultTrail" hidden data-en="Trail map">Карта маршрута</button>
+        <button id="other" data-en="Game modes">Режим и поле</button
+        ><button id="resultHome" data-en="Home">На главную</button>
+      </section>
+      <section id="confirm" hidden>
+        <h2 id="confirmTitle" data-en="Restart game?">Начать заново?</h2>
+        <p data-en="Your current run will end. Your best score will stay.">
+          Текущая партия закончится. Рекорд сохранится.
+        </p>
+        <button id="cancel" class="primary" data-en="Go back">Вернуться</button>
+        <button id="restart" data-en="Restart">Начать заново</button>
+      </section>
+    </dialog>
+  </body>
+</html>
