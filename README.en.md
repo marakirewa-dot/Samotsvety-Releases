@@ -8,12 +8,12 @@
 </p>
 
 <p align="center">
-  <b>Samotsvety 0.10.0</b> · 108 levels · 11 regions · English and Russian<br>
+  <b>Samotsvety 0.11.0</b> · Endless Cascade · 108 levels · English and Russian<br>
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk">Direct APK download</a> · <a href="README.md">Русский</a> · <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases">All releases</a><br>
   <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/">Play in your browser on mobile or desktop</a>
 </p>
 
-Tap a group of two or more matching gems that touch along an edge. Swap neighbors to build a bigger group. In Cascade, four gems make a bolt and six make a prism. Slide one charge onto another to set them both off.
+Tap **Play**, then tap the bolt in the middle. Watch it hit the prism and set off your first chain reaction. Tap groups of matching gems that touch along an edge, or swap neighbors to build bigger groups. Four gems make a bolt and six make a prism. Tap two adjacent prisms to clear the whole board.
 
 <p align="center">
   <img width="29%" src="media/home-en.png" alt="Home screen">
@@ -25,7 +25,7 @@ Tap a group of two or more matching gems that touch along an edge. Swap neighbor
 
 1. Tap the green button on an Android 8 or newer device with an up-to-date Android System WebView. Open **Samotsvety.apk** in Downloads.
 2. If Android requests permission, allow installation from the app opening this file. You can switch the permission off after installation.
-3. Already have 0.8.0 or 0.9.0 from this page? Tap **Update**. Keep your current installation and data. If the signatures differ, stop and check the source of the APK.
+3. Already have 0.8.0, 0.9.0 or 0.10.0 from this page? Tap **Update**. Keep your current installation and data. If the signatures differ, stop and check the source of the APK.
 
 For in-game updates, start a game online and check the pause menu. Starting with 0.10.0 you can also check manually in Settings. Android asks for confirmation before installation.
 
@@ -47,10 +47,18 @@ The icon and the browser tab may keep separate saves. Keep playing from the same
   Scan with an iPhone or iPad to open the game.
 </p>
 
-### What's new
+### What's new in 0.11.0
 
-- Seven weekly mines on the Golden Trail. Break gold seals and collect up to 45 coins every week.
-- Choose Mole, Ember or Glimmer. Raise their ranks and claim rewards. You can earn all companions through play.
-- Choose faceted gems or classic pixels. In Settings you can transfer level stars and relics to another device. Coins, ranks and unfinished games stay on the original device.
+- **Endless Cascade** starts right from the home screen. Earn stars and coins for your score every 20 moves and keep playing on the same board.
+- **Chain reactions** can now start when falling gems form large groups. Each extra wave scores ×2, ×3 or ×4. Clear 60 gems for a pair of charges.
+- **The Warden** guards every fifth floor. Combine charges to defeat it, collect dynamite and discover three relics.
+- **The dwarf miner** greets you at the underground citadel. The updated pixel gems have brighter highlights. Choose the original style in Settings.
+- **Earlier saves** are available in Settings. Resume a Cascade run from move 21 if you reached the old limit.
 
 Play offline. No ads or real-money purchases in this download.
+
+<p align="center">
+  <img width="29%" src="media/heroes-en.png" alt="The dwarf miner and other companions">
+  <img width="29%" src="media/map-en.png" alt="Campaign map">
+  <img width="29%" src="media/collection-en.png" alt="Panorama collection">
+</p>

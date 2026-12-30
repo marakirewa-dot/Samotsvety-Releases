@@ -11,8 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Самоцветы</title>
-    <script type="module" crossorigin src="./assets/index-BBrwD8kv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bvgga77s.css">
+    <script type="module" crossorigin src="./assets/index-QO7Dj0Uv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHKdTL61.css">
   <link rel="stylesheet" href="./assets/install.css"><script type="module" src="./assets/install.js"></script></head>
   <body class="launch">
     <div id="backdrop" aria-hidden="true"></div>
@@ -76,6 +76,11 @@
         </div>
         <div id="regionTip" hidden></div>
         <div id="coach" hidden role="status"></div>
+        <div id="temper" hidden>
+          <span id="flare"></span>
+          <div><i></i></div>
+          <span id="bonusTurn"></span>
+        </div>
         <div id="clue" hidden>
           <span role="status"></span><button id="useClue" data-en="Make move">Сделать ход</button>
         </div>
@@ -125,11 +130,11 @@
         <div class="homeActions">
           <button id="quick"><span></span><small></small></button>
           <div class="homeShortcuts">
-            <button id="cascade">
-              <img src="./pulse.svg" alt="" /><span data-en="Cascade">Каскад</span>
+            <button id="campaign">
+              <img src="./gem-1.svg" alt="" /><span data-en="Levels">Уровни</span>
             </button>
-            <button id="browse">
-              <img src="./modes.svg" alt="" /><span data-en="Modes">Режимы</span>
+            <button id="book">
+              <img src="./pulse.svg" alt="" /><span data-en="Fusions">Слияния</span>
             </button>
           </div>
           <div class="dock">
@@ -193,8 +198,33 @@
         </p>
         <div id="landscapes"></div>
       </section>
+      <section id="fusionBook" hidden>
+        <h2 id="fusionTitle" data-en="Charge fusions">Слияния зарядов</h2>
+        <p
+          data-en="Tap either of two adjacent charges. You can also drag one onto the other to pick a pair."
+        >
+          Нажми на любой из двух соседних зарядов. Чтобы выбрать пару, перетащи один заряд на другой.
+        </p>
+        <div id="fusionTypes" role="group" aria-label="Слияние" data-label="Fusion"></div>
+        <div id="fusionDemo" role="img" aria-labelledby="demoLabel"></div>
+        <strong id="demoLabel" role="status"></strong>
+        <p
+          data-en="A group of 4 makes a bolt. Six make a prism. Clear 60 stones to get a pair of charges."
+        >
+          Четыре камня дают молнию, шесть — призму. За каждые 60 добытых камней появится пара зарядов.
+        </p>
+        <button class="primary" id="bookPlay" data-en="Play Cascade">Играть в Каскад</button>
+        <button class="homeBack" data-en="Back">Назад</button>
+      </section>
       <section id="options" hidden>
         <h2 id="optionsTitle" data-en="Settings">Настройки</h2>
+        <details id="legacy" hidden>
+          <summary data-en="Earlier saves">Прежние партии</summary>
+          <p data-en="You can finish these games. New runs start in Cascade.">
+            Эти партии можно доиграть. Новые начинаются в Каскаде.
+          </p>
+          <div id="earlierGames"></div>
+        </details>
         <div id="settingsUpdates" hidden>
           <a href="samotsvety://update" id="settingsUpdateAction"></a>
           <small id="settingsUpdateStatus" role="status"></small>
@@ -209,14 +239,14 @@
         <label class="cutChoice"
           ><span data-en="Gems">Камни</span>
           <select id="cut">
-            <option value="brilliant" data-en="Faceted">Огранка</option>
-            <option value="classic" data-en="Pixels">Пиксели</option>
+            <option value="brilliant" data-en="Deep mines">Подземка</option>
+            <option value="classic" data-en="Original">Оригинал</option>
           </select>
         </label>
         <div id="stonePreview" aria-hidden="true">
-          <img src="./cut/gem-0.webp" alt="" /><img src="./cut/gem-1.webp" alt="" />
-          <img src="./cut/gem-2.webp" alt="" /><img src="./cut/gem-3.webp" alt="" />
-          <img src="./cut/gem-4.webp" alt="" />
+          <img src="./cut/gem-0.svg" alt="" /><img src="./cut/gem-1.svg" alt="" />
+          <img src="./cut/gem-2.svg" alt="" /><img src="./cut/gem-3.svg" alt="" />
+          <img src="./cut/gem-4.svg" alt="" />
         </div>
         <label><span data-en="Music">Музыка</span><input type="checkbox" id="musicHome" /></label>
         <label><span data-en="Sound effects">Звуки</span><input type="checkbox" id="soundHome" /></label>
@@ -333,7 +363,9 @@
       </section>
       <section id="menu">
         <h2 id="title" data-en="Samotsvety">Самоцветы</h2>
-        <button id="setup"><span data-en="Game modes">Режим и поле</span><b id="current"></b></button>
+        <b id="current"></b>
+        <button id="setup" data-en="Level setup">Настройки уровней</button>
+        <button id="pauseBook" data-en="How fusions work">Как соединять заряды</button>
         <p id="rules"></p>
         <div id="collection"></div>
         <button id="undo" hidden data-en="↶ Undo move">↶ Отменить ход</button>
@@ -422,15 +454,8 @@
           <img src="./gem-2.svg" alt="" /><span data-en="Samotsvety">Самоцветы</span
           ><img src="./gem-2.svg" alt="" />
         </h2>
-        <div id="modes" class="choices" role="group" aria-label="Режим" data-label="Mode"></div>
-        <div id="intro">
-          <div id="sprints" hidden>
-            <button id="sprint" data-en="Sprint">Спринт</button
-            ><button id="bonusTime" data-en="Bonus +2s">Бонус +2 с</button>
-          </div>
-          <p id="description"></p>
-          <button id="stageChoice" hidden></button>
-        </div>
+        <strong id="levelCount"></strong>
+        <div id="intro"><button id="stageChoice"></button></div>
         <div id="difficulty" role="group" aria-label="Сложность" data-label="Difficulty"></div>
         <div
           id="grids"
@@ -458,7 +483,10 @@
         <p id="chapterTip"></p>
         <p id="mapInfo"></p>
         <div id="stages"></div>
-        <button id="mapBack" data-en="Back">Назад</button>
+        <div class="mapActions">
+          <button id="browse" data-en="Board and difficulty">Поле и сложность</button>
+          <button id="mapBack" data-en="Back">Назад</button>
+        </div>
       </section>
       <section id="result" hidden>
         <h2 id="outcome"></h2>
@@ -469,7 +497,7 @@
         <button id="retryMove" hidden data-en="↶ Undo move">↶ Отменить ход</button>
         <button class="primary" id="again"></button>
         <button id="resultTrail" hidden data-en="Trail map">Карта маршрута</button>
-        <button id="other" data-en="Game modes">Режим и поле</button
+        <button id="other" data-en="Level setup">Настройки уровней</button
         ><button id="resultHome" data-en="Home">На главную</button>
       </section>
       <section id="confirm" hidden>
