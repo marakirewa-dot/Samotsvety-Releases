@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <b>Samotsvety 0.11.0</b> · Endless Cascade · 108 levels · English and Russian<br>
+  <b>Samotsvety 0.11.1</b> · Endless Cascade · 108 levels · English and Russian<br>
   <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases/latest/download/Samotsvety.apk">Direct APK download</a> · <a href="README.md">Русский</a> · <a href="https://github.com/marakirewa-dot/Samotsvety-Releases/releases">All releases</a><br>
   <a href="https://marakirewa-dot.github.io/Samotsvety-Releases/">Play in your browser on mobile or desktop</a>
 </p>
@@ -25,7 +25,7 @@ Tap **Play**, then tap the bolt in the middle. Watch it hit the prism and set of
 
 1. Tap the green button on an Android 8 or newer device with an up-to-date Android System WebView. Open **Samotsvety.apk** in Downloads.
 2. If Android requests permission, allow installation from the app opening this file. You can switch the permission off after installation.
-3. Already have 0.8.0, 0.9.0 or 0.10.0 from this page? Tap **Update**. Keep your current installation and data. If the signatures differ, stop and check the source of the APK.
+3. Already have 0.8.0, 0.9.0, 0.10.0 or 0.11.0 from this page? Tap **Update**. Keep your current installation and data. If the signatures differ, stop and check the source of the APK.
 
 For in-game updates, start a game online and check the pause menu. Starting with 0.10.0 you can also check manually in Settings. Android asks for confirmation before installation.
 
@@ -47,7 +47,18 @@ The icon and the browser tab may keep separate saves. Keep playing from the same
   Scan with an iPhone or iPad to open the game.
 </p>
 
-### What's new in 0.11.0
+### What's new in 0.11.1
+
+Gems scatter sparks in their own colors. Lightning branches across the board and prisms flare in rainbow colors. An amethyst and an emerald light up the home screen. Turn on Reduce Motion on your device for a quieter game.
+
+<details>
+<summary>Watch three moves in Cascade · 7 seconds</summary>
+
+<img src="media/sparks.webp" width="300" alt="A chain reaction sends colorful sparks across the board as the multiplier reaches ×4.">
+
+</details>
+
+### Endless Cascade
 
 - **Endless Cascade** starts right from the home screen. Earn stars and coins for your score every 20 moves and keep playing on the same board.
 - **Chain reactions** can now start when falling gems form large groups. Each extra wave scores ×2, ×3 or ×4. Clear 60 gems for a pair of charges.
