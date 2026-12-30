@@ -1,0 +1,19 @@
+# Only the store page and hosted game belong in this repository.
+*.apk
+*.idsig
+*.aab
+*.ipa
+*.zip
+*.log
+*.keystore
+*.p12
+*.jks
+*.pem
+*.key
+*.dpapi
+*.p8
+*.env*
+*.map
+.local/
+node_modules/
+.DS_Store
